@@ -1,0 +1,105 @@
+<Window x:Class="HyperXAlpha2Dock.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HyperX Cloud Alpha 2 Dock" Width="412" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" Topmost="True" ShowActivated="True"
+        FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource Fg}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Border Margin="12" CornerRadius="10" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource PanelBorder}"
+          BorderThickness="1" Padding="16,14,16,16">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.45"/>
+    </Border.Effect>
+    <StackPanel>
+
+      <!-- Header: ring icon, title, status line, lights on/off -->
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Ellipse x:Name="HeroRing" Width="28" Height="28" StrokeThickness="6" Stroke="#555" VerticalAlignment="Center"/>
+        <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+          <TextBlock Text="HyperX Cloud Alpha 2 Dock" FontSize="15" FontWeight="SemiBold"/>
+          <TextBlock x:Name="MetaText" Foreground="{StaticResource Dim}" FontSize="12" TextTrimming="CharacterEllipsis" Text="Reading…"/>
+        </StackPanel>
+        <CheckBox x:Name="LightsSwitch" Grid.Column="2" Style="{StaticResource ToggleSwitch}" VerticalAlignment="Center"
+                  Click="LightsSwitch_Click"/>
+      </Grid>
+
+      <Border Height="1" Background="{StaticResource PanelBorder}" Margin="0,12,0,12"/>
+
+      <Border x:Name="NgenuityBanner" Visibility="Collapsed" Background="#3A2A10" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
+        <TextBlock TextWrapping="Wrap" Foreground="#FFCF70" FontSize="12"
+                   Text="NGENUITY is running. Lighting is paused here so the two don't fight over the ring; it resumes when NGENUITY closes (tray icon: right-click, Close)."/>
+      </Border>
+
+      <TextBlock x:Name="NoDockText" Style="{StaticResource Note}" Visibility="Collapsed"
+                 Text="Base station not found. Plug in the HyperX Cloud Alpha 2 Wireless base station (USB 03F0:08BE); this app finds it by itself. Other HyperX devices are not supported."/>
+
+      <StackPanel x:Name="ReadyPanel">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+          <RadioButton x:Name="TabDock" Style="{StaticResource Segment}" GroupName="tab" Content="Dock" IsChecked="True" Checked="Tab_Checked"/>
+          <RadioButton x:Name="TabLighting" Style="{StaticResource Segment}" GroupName="tab" Content="Lighting" Checked="Tab_Checked"/>
+        </StackPanel>
+
+        <!-- Dock: a drawing of the base station, labelled, with working keys -->
+        <StackPanel x:Name="DockTab">
+          <TextBlock x:Name="OffNote" Style="{StaticResource Note}" Visibility="Collapsed" Margin="0,0,0,10"
+                     Text="The headset is off, so these are the dock's stored settings. Changes apply when it reconnects."/>
+          <ContentControl x:Name="DrawingHost" HorizontalAlignment="Center" Margin="0,0,0,12" Focusable="False"/>
+          <ContentControl x:Name="VolumeHost" Focusable="False"/>
+
+          <StackPanel x:Name="MicPanel" Visibility="Collapsed" Margin="0,8,0,0">
+            <TextBlock Style="{StaticResource SectionHeader}" Text="MIC VOLUME"/>
+            <ContentControl x:Name="MicHost" Focusable="False"/>
+          </StackPanel>
+
+          <StackPanel x:Name="ChatPanel" Visibility="Collapsed" Margin="0,8,0,0">
+            <TextBlock Style="{StaticResource SectionHeader}" Text="GAME / CHAT"/>
+            <ContentControl x:Name="ChatHost" Focusable="False"/>
+            <TextBlock x:Name="ChatCaption" HorizontalAlignment="Center" Foreground="{StaticResource Dim}" FontSize="11" Margin="0,2,0,8"/>
+            <Button x:Name="CentreButton" Style="{StaticResource Flat}" Content="Centre" Click="CentreButton_Click"/>
+          </StackPanel>
+
+          <StackPanel x:Name="MonitorPanel" Visibility="Collapsed" Margin="0,8,0,0">
+            <Grid>
+              <TextBlock Style="{StaticResource SectionHeader}" Text="MIC MONITORING" VerticalAlignment="Center"/>
+              <CheckBox x:Name="MonitorSwitch" Style="{StaticResource ToggleSwitch}" HorizontalAlignment="Right" Click="MonitorSwitch_Click"
+                        ToolTip="Hear your own voice in the headset"/>
+            </Grid>
+            <ContentControl x:Name="MonitorHost" Focusable="False"/>
+          </StackPanel>
+
+          <StackPanel x:Name="EqPanel" Visibility="Collapsed" Margin="0,8,0,0">
+            <TextBlock Style="{StaticResource SectionHeader}" Text="EQ"/>
+            <TextBlock x:Name="EqNote" Style="{StaticResource Note}"/>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Lighting -->
+        <StackPanel x:Name="LightingTab" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource SectionHeader}" Text="RING"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <RadioButton x:Name="ModeColour" Style="{StaticResource Segment}" GroupName="mode" Content="Colour" Click="Mode_Click"/>
+            <RadioButton x:Name="ModeOff" Style="{StaticResource Segment}" GroupName="mode" Content="Off" Click="Mode_Click"/>
+            <RadioButton x:Name="ModeRainbow" Style="{StaticResource Segment}" GroupName="mode" Content="Rainbow" Click="Mode_Click"
+                         ToolTip="Hand the ring back to the dock's own rainbow"/>
+          </StackPanel>
+          <ContentControl x:Name="RingSwatchHost" Focusable="False"/>
+
+          <TextBlock Style="{StaticResource SectionHeader}" Text="BUTTONS" Margin="0,16,0,6"/>
+          <ContentControl x:Name="ButtonSwatchHost" Focusable="False"/>
+          <ContentControl x:Name="ButtonBrightnessHost" Focusable="False" Margin="0,8,0,0"/>
+
+          <TextBlock Style="{StaticResource SectionHeader}" Text="RING BRIGHTNESS" Margin="0,16,0,6"/>
+          <ContentControl x:Name="RingBrightnessHost" Focusable="False"/>
+        </StackPanel>
+      </StackPanel>
+
+      <TextBlock x:Name="NoticeText" Foreground="#FF8A80" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+    </StackPanel>
+  </Border>
+</Window>
