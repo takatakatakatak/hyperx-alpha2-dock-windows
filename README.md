@@ -9,6 +9,19 @@
 > **The exe is unsigned**, so Windows SmartScreen will warn the first time ("Windows protected your PC"):
 > click *More info*, then *Run anyway*. Build it yourself from this source if you prefer.
 
+> [!IMPORTANT]
+> **This replaces NGENUITY. It is not meant to run alongside it.** Uninstall NGENUITY first (Settings > Apps), and the
+> HyperX Audio Engine too unless you want its spatial sound. If NGENUITY runs anyway, this app pauses its lighting so
+> the two don't fight over the ring.
+>
+> It is deliberately small: the base station's core controls in one tray icon. One exe, no installer, no account, no
+> network access, no background service, no driver. Remove it by unticking *Start with Windows*, quitting it and
+> deleting the exe (and
+> `%APPDATA%\HyperX Alpha 2 Dock` if you want the settings gone).
+>
+> **Not included:** spatial / surround sound (Windows Sonic, Dolby Atmos or DTS Sound Unbound do that), EQ editing,
+> mic effects such as noise reduction, key remapping and macros, firmware updates, and other HyperX devices.
+
 A small tray app that does the base station's lighting and dock controls without NGENUITY. It is the Windows twin of
 the Omarchy (Linux) bar plugin [omarchy-hyperx-alpha2-dock](https://github.com/takatakatakatak/omarchy-hyperx-alpha2-dock),
 and uses the same reverse-engineered protocol ([PROTOCOL.md](https://github.com/takatakatakatak/omarchy-hyperx-alpha2-dock/blob/main/PROTOCOL.md)).
