@@ -13,10 +13,19 @@ A small tray app that does the base station's lighting and dock controls without
 the Omarchy (Linux) bar plugin [omarchy-hyperx-alpha2-dock](https://github.com/takatakatakatak/omarchy-hyperx-alpha2-dock),
 and uses the same reverse-engineered protocol ([PROTOCOL.md](https://github.com/takatakatakatak/omarchy-hyperx-alpha2-dock/blob/main/PROTOCOL.md)).
 
+| Dock | Lighting |
+|---|---|
+| ![Dock tab: a drawing of the base station with its live ring and key colours, and the volume slider](docs/dock.png) | ![Lighting tab: ring colour, button colours and brightness](docs/lighting.png) |
+
+**[Download the latest release](https://github.com/takatakatakatak/hyperx-alpha2-dock-windows/releases/latest)** (one exe, nothing to install).
+
 ## What it does
 
 - **Tray icon**: a small ring in the current ring colour. Left-click opens the window; middle-click switches the ring
   lights off/on; right-click: ring lights on/off, start with Windows, quit.
+
+  ![Tray menu: ring lights on, start with Windows, quit](docs/tray-menu.png)
+
 - **Dock tab**: a drawing of the base station with the live ring and key colours. Hover a key to see what the real key
   does; click it to get its control underneath:
   - knob centre: mic mute (red when muted)
@@ -28,6 +37,13 @@ and uses the same reverse-engineered protocol ([PROTOCOL.md](https://github.com/
 - **Lighting tab**: ring colour (presets, Windows accent, any colour, hex), Off, or Rainbow (hands the ring back to
   the dock's own rainbow); button colours (one colour, Off, or the dock's own six colours) with brightness; ring brightness.
 - Reconnects by itself after unplugging, errors and sleep. No admin rights and no driver needed.
+  With the headset off it shows the settings stored on the dock (changes apply when the headset reconnects);
+  without the base station it says so and waits for it.
+
+  | Headset off | Base station unplugged |
+  |---|---|
+  | ![Headset off: the dock's stored settings are shown](docs/headset-off.png) | ![Base station not connected](docs/not-connected.png) |
+
 - If NGENUITY is running, lighting pauses (both would stream the ring) and resumes when NGENUITY closes.
 
 Settings live in `%APPDATA%\HyperX Alpha 2 Dock\settings.json`; problems are logged to `error.log` in the same folder.
